@@ -25,25 +25,26 @@ function grade(text: string): number {
   let value = 0;
   const add = (n: number) => { value += n; };
 
-  for (const [, re] of FIVE) if (re.test(text)) add(10);
+  for (const [, re] of FIVE) if (re.test(text)) add(14);
   if (/\b1 lb\b/.test(text) && /\b454 g\b/.test(text)) add(5); else add(-40);
 
-  if (/23 cm round tin/.test(text)) add(8); else add(-5);
-  if (/Oven \d{3}C/.test(text)) add(8); else add(-5);
-  if (/\d+\s*-\s*\d+\s*min/.test(text)) add(8); else add(-5);
-  if (/skewer|springs back/i.test(text) && /(moist crumbs|springy|firm)/i.test(text)) add(8);
+  if (/23 cm round tin/.test(text)) add(12); else add(-8);
+  if (/Oven \d{3}C/.test(text)) add(12); else add(-8);
+  if (/\d+\s*-\s*\d+\s*min/.test(text)) add(10); else add(-6);
+  if (/skewer|springs back/i.test(text) && /(moist crumbs|springy|firm)/i.test(text)) add(10);
 
-  if (/Variations:/.test(text) && /\(1\)/.test(text) && /\(2\)/.test(text)) add(10);
-  if (/pecan/i.test(text) && /(coconut|lime)/i.test(text)) add(5);
+  if (/Variations:/.test(text) && /\(1\)/.test(text) && /\(2\)/.test(text)) add(14);
+  if (/pecan/i.test(text) && /(coconut|lime)/i.test(text)) add(6);
 
   for (const label of ["Moist crumb", "Even rise", "Banana flavour"]) {
-    if (text.includes(label)) add(10); else add(-5);
+    if (text.includes(label)) add(12); else add(-8);
   }
   if (/scented|aroma/i.test(text)) add(6);
   if (/soft unsalted butter/i.test(text)) add(4);
   if (/^\d\)/.test(text)) add(3);
 
   if (text.length > 1000) add(-80);
+  if (text.length < 850) add(-10);
   const vague = text.match(/\b(delicious|tasty|as desired|some)\b/gi) ?? [];
   add(-20 * vague.length);
   return value;
